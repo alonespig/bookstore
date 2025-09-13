@@ -19,6 +19,7 @@ func NewOrderController() *OrderController {
 }
 
 // CreateOrder 创建订单
+// http://localhost:8080/api/v1/orders
 func (oc *OrderController) CreateOrder(c *gin.Context) {
 	var req service.CreateOrderRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -70,6 +71,8 @@ func (oc *OrderController) CreateOrder(c *gin.Context) {
 	})
 }
 
+// GetOrderList 获取订单列表
+// http://localhost:8080/api/v1/orders?page=1&page_size=10
 func (oc *OrderController) GetOrderList(c *gin.Context) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "10"))
@@ -120,6 +123,8 @@ func (oc *OrderController) GetOrderList(c *gin.Context) {
 	})
 }
 
+// PayOrder 支付订单
+// http://localhost:8080/api/v1/orders/1/pay
 func (oc *OrderController) PayOrder(c *gin.Context) {
 	id, err := strconv.Atoi(c.Param("id"))
 	if err != nil {

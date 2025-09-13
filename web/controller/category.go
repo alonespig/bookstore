@@ -19,6 +19,7 @@ func NewCategoryController() *CategoryController {
 }
 
 // List 获取分类列表（分页/仅激活）
+// http://localhost:8080/api/v1/categories?page=1&page_size=50&only_active=true
 func (cc *CategoryController) List(c *gin.Context) {
     page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
     pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "50"))
@@ -42,6 +43,7 @@ func (cc *CategoryController) List(c *gin.Context) {
 }
 
 // Create 创建分类（后台）
+// http://localhost:8080/api/v1/categories
 func (cc *CategoryController) Create(c *gin.Context) {
     var req model.Category
     if err := c.ShouldBindJSON(&req); err != nil {
@@ -56,6 +58,7 @@ func (cc *CategoryController) Create(c *gin.Context) {
 }
 
 // Update 更新分类（后台）
+// http://localhost:8080/api/v1/categories/1
 func (cc *CategoryController) Update(c *gin.Context) {
     var req model.Category
     if err := c.ShouldBindJSON(&req); err != nil {
@@ -74,6 +77,7 @@ func (cc *CategoryController) Update(c *gin.Context) {
 }
 
 // Delete 删除分类（后台）
+// http://localhost:8080/api/v1/categories/1
 func (cc *CategoryController) Delete(c *gin.Context) {
     id, _ := strconv.Atoi(c.Param("id"))
     if id <= 0 {

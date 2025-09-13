@@ -63,7 +63,7 @@ func (dao *OrderDAO) GetOrderByID(id uint) (*model.Order, error) {
 	return &order, nil
 }
 
-// UpdatedAteOrder 
+// UpdatedAteOrder 更新订单
 func (dao *OrderDAO) UpdatedAteOrder(order *model.Order) error {
 	dao.db.Transaction(func(tx *gorm.DB) error {
 		//并发场景 再次检查

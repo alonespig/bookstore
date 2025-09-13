@@ -2,6 +2,7 @@ package model
 
 import "time"
 
+// User 用户结构体
 type User struct {
 	ID        int       `gorm:"primaryKey" json:"id"`
 	Username  string    `gorm:"size:191;uniqueIndex" json:"username"`

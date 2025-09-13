@@ -15,14 +15,17 @@ func NewFavoriteService() *FavoriteService {
 	}
 }
 
+// AddFavorite 添加收藏
 func (fs *FavoriteService) AddFavorite(userID, bookID uint) error {
 	return fs.favoriteDAO.AddFavorite(userID, bookID)
 }
 
+// RemoveFavorite 删除收藏
 func (fs *FavoriteService) RemoveFavorite(userID, bookID uint) error {
 	return fs.favoriteDAO.RemoveFavorite(userID, bookID)
 }
 
+// GetFavoriteList 获取收藏列表
 func (fs *FavoriteService) GetFavoriteList(userID uint, page, pageSize int, timeFilter string) ([]*model.Favorite, int64, error) {
 	favorites, err := fs.favoriteDAO.GetUserFavorites(userID)
 	if err != nil {
@@ -41,10 +44,12 @@ func (fs *FavoriteService) GetFavoriteList(userID uint, page, pageSize int, time
 	return favorites[start:end], total, nil
 }
 
+// GetUserFavoriteCount 获取用户收藏数量
 func (fs *FavoriteService) GetUserFavoriteCount(userID uint) (int64, error) {
 	return fs.favoriteDAO.GetUserFavoriteCount(userID)
 }
 
+// IsFavorited 判断是否收藏
 func (fs *FavoriteService) IsFavorited(userID, bookID uint) (bool, error) {
 	return fs.favoriteDAO.IsFavorited(userID, bookID)
 }

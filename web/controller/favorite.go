@@ -18,6 +18,8 @@ func NewFavoriteController() *FavoriteController {
 	}
 }
 
+// AddFavorite 添加收藏
+// http://localhost:8080/api/v1/favorites
 func (fc *FavoriteController) AddFavorite(c *gin.Context) {
 	// 添加收藏的逻辑
 	userID, exists := c.Get("userID")
@@ -54,6 +56,8 @@ func (fc *FavoriteController) AddFavorite(c *gin.Context) {
 	})
 }
 
+// RemoveFavorite 移除收藏
+// http://localhost:8080/api/v1/favorites/1
 func (fc *FavoriteController) RemoveFavorite(c *gin.Context) {
 	// 移除收藏的逻辑
 	userID, exists := c.Get("userID")
@@ -90,6 +94,8 @@ func (fc *FavoriteController) RemoveFavorite(c *gin.Context) {
 	})
 }
 
+// GetFavoriteList 获取收藏列表
+// http://localhost:8080/api/v1/favorites?page=1&page_size=10&time_filter=all
 func (fc *FavoriteController) GetFavoriteList(c *gin.Context) {
 	userID, exists := c.Get("userID")
 	if !exists {
@@ -126,6 +132,8 @@ func (fc *FavoriteController) GetFavoriteList(c *gin.Context) {
 	})
 }
 
+// GetUserFavoriteCount 获取用户收藏数量
+// http://localhost:8080/api/v1/favorites/count
 func (fc *FavoriteController) GetUserFavoriteCount(c *gin.Context) {
 	userID, exists := c.Get("userID")
 	if !exists {
@@ -154,6 +162,8 @@ func (fc *FavoriteController) GetUserFavoriteCount(c *gin.Context) {
 	})
 }
 
+// CheckFavorited 检查是否收藏
+// http://localhost:8080/api/v1/favorites/1
 func (fc *FavoriteController) CheckFavorited(c *gin.Context) {
 	userID, exists := c.Get("userID")
 	if !exists {

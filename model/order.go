@@ -2,6 +2,7 @@ package model
 
 import "time"
 
+// Order 订单结构体
 type Order struct {
 	ID          uint       `gorm:"primaryKey" json:"id"`
 	UserID      uint       `gorm:"not null;index" json:"user_id"`
@@ -17,6 +18,7 @@ type Order struct {
 	OrderItems []OrderItem `gorm:"foreignKey:OrderID" json:"order_items"`
 }
 
+// OrderItem 订单项结构体
 type OrderItem struct {
 	ID        uint      `gorm:"primaryKey" json:"id"`
 	OrderID   uint      `gorm:"not null;index" json:"order_id"`

@@ -19,6 +19,8 @@ func NewBookController() *BookController {
 	}
 }
 
+// GetHostBooks 获取热门书籍
+// http://localhost:8080/api/v1/books/hot?limit=10
 func (bc *BookController) GetHostBooks(c *gin.Context) {
 	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "10"))
 
@@ -39,6 +41,8 @@ func (bc *BookController) GetHostBooks(c *gin.Context) {
 
 }
 
+// GetNewBooks 获取最新书籍
+// http://localhost:8080/api/v1/books/new?limit=10
 func (bc *BookController) GetNewBooks(c *gin.Context) {
 	limit, _ := strconv.Atoi(c.DefaultQuery("limit", "10"))
 
@@ -60,6 +64,8 @@ func (bc *BookController) GetNewBooks(c *gin.Context) {
 	})
 }
 
+// GetBookList 获取书籍列表
+// http://localhost:8080/api/v1/books?page=1&page_size=12&category_id=1
 func (bc *BookController) GetBookList(c *gin.Context) {
 	// 解析查询参数
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
@@ -99,6 +105,8 @@ func (bc *BookController) GetBookList(c *gin.Context) {
 	})
 }
 
+// SearchBooks 搜索书籍
+// http://localhost:8080/api/v1/books/search?q=book&page=1&page_size=12
 func (bc *BookController) SearchBooks(c *gin.Context) {
 	keyword := c.Query("q")
 	if keyword == "" {
@@ -136,6 +144,8 @@ func (bc *BookController) SearchBooks(c *gin.Context) {
 	})
 }
 
+// GetBookDetail 获取书籍详情
+// http://localhost:8080/api/v1/books/1
 func (bc *BookController) GetBookDetail(c *gin.Context) {
 	id, err := strconv.Atoi(c.Param("id"))
 	if err != nil || id <= 0 {

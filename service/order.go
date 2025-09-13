@@ -20,18 +20,21 @@ func NewOrderService() *OrderService {
 	}
 }
 
+// OrderItems 订单项结构体
 type OrderItems struct {
 	BookID   int `json:"book_id" binding:"required"`
 	Quantity int `json:"quantity" binding:"required"`
 	Price    int `json:"price" binding:"required"`
 }
 
+// CreateOrderRequest 创建订单请求结构体
 type CreateOrderRequest struct {
 	// TODO
 	UserID int          `json:"user_id" binding:"required"`
 	Items  []OrderItems `json:"items"`
 }
 
+// IsStockEnough 判断库存是否充足
 func (os *OrderService) IsStockEnough(req *CreateOrderRequest) error {
 	for _, item := range req.Items {
 		book, err := os.BookDao.GetBookByID(uint(item.BookID))
@@ -48,13 +51,13 @@ func (os *OrderService) IsStockEnough(req *CreateOrderRequest) error {
 	return nil
 }
 
+// CreateOrder 创建订单
 func (os *OrderService) CreateOrder(req *CreateOrderRequest) (*model.Order, error) {
 	if len(req.Items) == 0 {
 		return nil, errors.New("订单项不能为空")
 	}
 
 	//1. 判断书籍库存是都充足
-
 	err := os.IsStockEnough(req)
 	if err != nil {
 		return nil, err
@@ -93,18 +96,22 @@ func (os *OrderService) CreateOrder(req *CreateOrderRequest) (*model.Order, erro
 	return order, nil
 }
 
+// GenerateOrderNo 生成订单号
 func (os *OrderService) GenerateOrderNo() string {
 	return fmt.Sprintf("ORD%d", time.Now().UnixNano())
 }
 
+// GetOrderList 获取订单列表
 func (os *OrderService) GetOrderList(userID, page, pageSize int) ([]*model.Order, int64, error) {
 	return os.OrderDao.GetOrderList(userID, page, pageSize)
 }
 
+// GetOrderByID 获取订单
 func (os *OrderService) GetOrderByID(id uint) (*model.Order, error) {
 	return os.OrderDao.GetOrderByID(id)
 }
 
+// PayOrder 支付订单
 func (os *OrderService) PayOrder(orderID uint) error {
 	order, err := os.OrderDao.GetOrderByID(orderID)
 	if err != nil {

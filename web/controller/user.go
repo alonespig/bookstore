@@ -36,6 +36,8 @@ type LoginRequest struct {
 	CaptchaValue string `json:"captcha_value"`
 }
 
+// UserLogin 用户登录
+// http://localhost:8080/api/v1/users/login
 func (u *UserController) UserLogin(c *gin.Context) {
 	var req LoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -75,6 +77,8 @@ func (u *UserController) UserLogin(c *gin.Context) {
 	})
 }
 
+// UserRegister 用户注册
+// http://localhost:8080/api/v1/users/register
 func (u *UserController) UserRegister(c *gin.Context) {
 	var req RegisterRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -122,6 +126,8 @@ func (u *UserController) UserRegister(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "User registered successfully"})
 }
 
+// GetUserProfile 获取用户信息
+// http://localhost:8080/api/v1/users/profile
 func (u *UserController) GetUserProfile(c *gin.Context) {
 	userId, exists := c.Get("userID")
 	if !exists {
@@ -158,6 +164,8 @@ func (u *UserController) GetUserProfile(c *gin.Context) {
 	})
 }
 
+// UpdateUserProfile 更新用户信息
+// http://localhost:8080/api/v1/users/profile
 func (u *UserController) UpdateUserProfile(c *gin.Context) {
 	userId, exists := c.Get("userID")
 	if !exists {
@@ -220,6 +228,8 @@ func (u *UserController) UpdateUserProfile(c *gin.Context) {
 	})
 }
 
+// UserLogout 用户注销
+// http://localhost:8080/api/v1/users/logout
 func (u *UserController) UserLogout(c *gin.Context) {
 	userId, exists := c.Get("userID")
 	if !exists {

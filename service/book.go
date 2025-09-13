@@ -6,7 +6,7 @@ import (
 )
 
 type BookService struct {
-	BookDB     *repository.BookDAO
+	BookDB *repository.BookDAO
 	//分类相关的DAO
 	CategoryDB *repository.CategoryDAO
 }
@@ -18,22 +18,27 @@ func NewBookService() *BookService {
 	}
 }
 
+// GetHotBooks 获取热门书籍
 func (bs *BookService) GetHotBooks(limit int) ([]*model.Book, error) {
 	return bs.BookDB.GetHotBooks(limit)
 }
 
+// GetNewBooks 获取最新书籍
 func (bs *BookService) GetNewBooks(limit int) ([]*model.Book, error) {
 	return bs.BookDB.GetNewBooks(limit)
 }
 
+// GetBooksByPage 分页获取书籍
 func (bs *BookService) GetBooksByPage(page, page_size int) ([]*model.Book, int64, error) {
 	return bs.BookDB.GetBooksByPage(page, page_size)
 }
 
+// SearchBooks 搜索书籍
 func (bs *BookService) SearchBooks(q string, page, pageSize int) ([]*model.Book, int64, error) {
 	return bs.BookDB.SearchBooks(q, page, pageSize)
 }
 
+// GetBookByID 获取书籍详情
 func (bs *BookService) GetBookByID(id uint) (*model.Book, error) {
 	return bs.BookDB.GetBookByID(id)
 }

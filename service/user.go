@@ -34,6 +34,7 @@ type LoginResponse struct {
 	UserInfo     *UserInfo `json:"user_info"`
 }
 
+// Register 注册用户
 func (s *UserService) Register(user *model.User) error {
 	// 检查用户名是否已存在
 	exists, err := s.UserDB.CheckUserExists(user)
@@ -51,12 +52,13 @@ func (s *UserService) Register(user *model.User) error {
 	return s.UserDB.CreateUser(user)
 }
 
+// hashPassword 哈希密码
 func (u *UserService) hashPassword(password string) string {
 	hash := sha256.Sum256([]byte(password))
 	return hex.EncodeToString(hash[:])
 }
 
-// 用户登录 返回对应的信息
+// Login 用户登录 返回对应的信息
 func (s *UserService) Login(username, password string) (*LoginResponse, error) {
 	// 根据用户名查找用户
 	user, err := s.UserDB.GetUserByUsername(username)
@@ -88,11 +90,13 @@ func (s *UserService) Login(username, password string) (*LoginResponse, error) {
 	}, nil
 }
 
+// VerifyPassword 验证密码
 func (s *UserService) VerifyPassword(inputPassword, storedPassword string) bool {
 	hashedInput := s.hashPassword(inputPassword)
 	return hashedInput == storedPassword
 }
 
+// GetUserByID 获取用户信息
 func (s *UserService) GetUserByID(userID uint) (*model.User, error) {
 	user, err := s.UserDB.GetUserByID(userID)
 	if err != nil {
@@ -101,6 +105,7 @@ func (s *UserService) GetUserByID(userID uint) (*model.User, error) {
 	return user, nil
 }
 
+// UpdateUserInfo 更新用户信息
 func (s *UserService) UpdateUserInfo(user *model.User) error {
 	existingUser, err := s.UserDB.GetUserByID(uint(user.ID))
 	if err != nil {
